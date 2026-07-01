@@ -1,0 +1,1929 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBAHI Audit System — Medication Administration</title>
+    <meta name="description" content="Complete CBAHI Medication Administration Audit Management System">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+/* ================================================================
+   DESIGN SYSTEM
+   ================================================================ */
+:root {
+    --bg-body: #f0f2f5;
+    --bg-card: #ffffff;
+    --bg-sidebar: #1a1d2e;
+    --bg-sidebar-hover: rgba(255,255,255,0.08);
+    --bg-sidebar-active: rgba(99,102,241,0.2);
+    --bg-input: #f4f5f7;
+    --bg-section: #f8f9fb;
+    --bg-hover: rgba(99,102,241,0.05);
+    --bg-table-stripe: rgba(99,102,241,0.03);
+
+    --text-primary: #111827;
+    --text-secondary: #6b7280;
+    --text-muted: #9ca3af;
+    --text-sidebar: rgba(255,255,255,0.7);
+    --text-sidebar-active: #ffffff;
+
+    --border: #e5e7eb;
+    --border-focus: #6366f1;
+
+    --accent: #6366f1;
+    --accent-hover: #4f46e5;
+    --accent-light: rgba(99,102,241,0.1);
+    --accent-gradient: linear-gradient(135deg, #6366f1, #8b5cf6);
+
+    --success: #10b981;
+    --success-bg: rgba(16,185,129,0.1);
+    --warning: #f59e0b;
+    --warning-bg: rgba(245,158,11,0.1);
+    --danger: #ef4444;
+    --danger-bg: rgba(239,68,68,0.1);
+    --info: #3b82f6;
+    --info-bg: rgba(59,130,246,0.1);
+
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 30px rgba(0,0,0,0.12);
+
+    --radius: 10px;
+    --radius-lg: 14px;
+    --sidebar-width: 240px;
+}
+
+[data-theme="dark"] {
+    --bg-body: #0f1117;
+    --bg-card: #1a1d27;
+    --bg-sidebar: #0d0f16;
+    --bg-input: #252836;
+    --bg-section: #1e2130;
+    --bg-hover: rgba(99,102,241,0.08);
+    --bg-table-stripe: rgba(99,102,241,0.05);
+    --text-primary: #f1f3f9;
+    --text-secondary: #9ca3af;
+    --text-muted: #5c6478;
+    --border: rgba(255,255,255,0.08);
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+    --shadow-lg: 0 8px 30px rgba(0,0,0,0.5);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-body);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    transition: background 0.3s, color 0.3s;
+}
+
+/* ================================================================
+   SIDEBAR NAVIGATION
+   ================================================================ */
+.sidebar {
+    width: var(--sidebar-width);
+    background: var(--bg-sidebar);
+    height: 100vh;
+    position: fixed;
+    left: 0; top: 0;
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    transition: transform 0.3s;
+}
+
+.sidebar-brand {
+    padding: 20px 18px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.sidebar-brand h1 {
+    font-size: 15px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.3px;
+    line-height: 1.3;
+}
+.sidebar-brand .brand-sub {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    font-weight: 500;
+    margin-top: 2px;
+}
+
+.sidebar-nav { padding: 12px 10px; flex: 1; }
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: 8px;
+    color: var(--text-sidebar);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    margin-bottom: 2px;
+    text-decoration: none;
+    user-select: none;
+}
+.nav-item:hover { background: var(--bg-sidebar-hover); color: #fff; }
+.nav-item.active {
+    background: var(--bg-sidebar-active);
+    color: var(--text-sidebar-active);
+    font-weight: 600;
+}
+.nav-item .nav-icon { font-size: 18px; width: 24px; text-align: center; }
+
+.nav-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.06);
+    margin: 10px 14px;
+}
+
+.sidebar-footer {
+    padding: 14px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+}
+.theme-btn {
+    width: 100%;
+    padding: 9px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: transparent;
+    color: var(--text-sidebar);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.15s;
+    font-family: inherit;
+}
+.theme-btn:hover { background: var(--bg-sidebar-hover); color: #fff; }
+
+/* ================================================================
+   MAIN CONTENT
+   ================================================================ */
+.main-content {
+    margin-left: var(--sidebar-width);
+    flex: 1;
+    min-height: 100vh;
+}
+
+.page-header {
+    padding: 22px 32px;
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+.page-header h2 {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.page-header .header-actions { display: flex; gap: 8px; align-items: center; }
+
+.page-body { padding: 24px 32px; }
+
+/* ================================================================
+   BUTTONS
+   ================================================================ */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 18px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: var(--accent-gradient); color: #fff; box-shadow: 0 2px 8px rgba(99,102,241,0.25); }
+.btn-primary:hover { box-shadow: 0 4px 14px rgba(99,102,241,0.35); }
+.btn-success { background: var(--success); color: #fff; }
+.btn-success:hover { filter: brightness(1.1); }
+.btn-outline { background: var(--bg-card); color: var(--text-secondary); border: 1.5px solid var(--border); }
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+.btn-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid transparent; }
+.btn-danger:hover { background: var(--danger); color: #fff; }
+.btn-sm { padding: 6px 12px; font-size: 12px; }
+.btn-icon { width: 36px; height: 36px; padding: 0; justify-content: center; border-radius: 8px; font-size: 16px; }
+.btn .ic { font-size: 15px; }
+
+/* ================================================================
+   CARDS
+   ================================================================ */
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+}
+.card:hover { box-shadow: var(--shadow-md); }
+.card-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-primary);
+}
+.card-body { padding: 20px; }
+
+/* ================================================================
+   STAT CARDS
+   ================================================================ */
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+}
+.stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    transition: all 0.2s;
+    box-shadow: var(--shadow-sm);
+}
+.stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.stat-card .stat-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+}
+.stat-card .stat-value {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1;
+}
+.stat-card .stat-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+/* ================================================================
+   FORM ELEMENTS
+   ================================================================ */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+}
+.form-group { display: flex; flex-direction: column; gap: 5px; }
+.form-group label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+.form-group input, .form-group select, .form-group textarea {
+    padding: 9px 13px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-input);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-light);
+}
+.form-group textarea { resize: vertical; min-height: 60px; }
+
+/* ================================================================
+   AUDIT SECTION (Form View)
+   ================================================================ */
+.audit-section {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    margin-bottom: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+.section-head {
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: background 0.15s;
+    user-select: none;
+}
+.section-head:hover { background: var(--bg-hover); }
+.section-badge {
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    background: var(--accent-gradient);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+.section-head .s-title {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 700;
+}
+.section-head .s-count {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+.section-head .s-chevron {
+    font-size: 14px;
+    color: var(--text-muted);
+    transition: transform 0.2s;
+}
+.audit-section.collapsed .s-chevron { transform: rotate(-90deg); }
+.section-body {
+    max-height: 1500px;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+.audit-section.collapsed .section-body { max-height: 0; }
+
+.criteria-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 20px;
+    border-top: 1px solid var(--border);
+    transition: background 0.1s;
+}
+.criteria-item:hover { background: var(--bg-hover); }
+.criteria-item.marked-compliant { border-left: 3px solid var(--success); }
+.criteria-item.marked-non-compliant { border-left: 3px solid var(--danger); }
+.criteria-item.marked-na { border-left: 3px solid var(--text-muted); opacity: 0.65; }
+.c-num {
+    width: 24px; height: 24px;
+    border-radius: 6px;
+    background: var(--bg-section);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+.c-text { flex: 1; font-size: 13px; font-weight: 500; }
+.c-opts { display: flex; gap: 4px; flex-shrink: 0; }
+.opt-label {
+    cursor: pointer;
+    position: relative;
+}
+.opt-label input { position: absolute; opacity: 0; width: 0; height: 0; }
+.opt-label span {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    border: 1.5px solid var(--border);
+    background: var(--bg-section);
+    color: var(--text-secondary);
+    transition: all 0.15s;
+    cursor: pointer;
+}
+.opt-label span:hover { border-color: var(--accent); }
+.opt-label input[value="compliant"]:checked + span { background: var(--success-bg); border-color: var(--success); color: var(--success); }
+.opt-label input[value="non-compliant"]:checked + span { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
+.opt-label input[value="na"]:checked + span { background: var(--bg-section); border-color: var(--text-muted); color: var(--text-muted); }
+
+.c-comment-btn {
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    transition: all 0.15s;
+    flex-shrink: 0;
+}
+.c-comment-btn:hover, .c-comment-btn.active { background: var(--accent-light); border-color: var(--accent); color: var(--accent); }
+.c-comment-row {
+    display: none;
+    padding: 0 20px 10px 56px;
+}
+.c-comment-row.show { display: block; }
+.c-comment-row textarea {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg-input);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 12px;
+    min-height: 40px;
+    resize: vertical;
+    outline: none;
+}
+.c-comment-row textarea:focus { border-color: var(--accent); }
+
+/* ================================================================
+   GAUGE (Summary)
+   ================================================================ */
+.gauge-wrap {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    justify-content: center;
+    padding: 16px 0;
+}
+.gauge-svg { width: 130px; height: 130px; position: relative; }
+.gauge-svg svg { width: 130px; height: 130px; transform: rotate(-90deg); }
+.gauge-svg circle { fill: none; stroke-width: 10; }
+.gauge-svg .g-bg { stroke: var(--border); }
+.gauge-svg .g-fill {
+    stroke: var(--success);
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.8s cubic-bezier(0.4,0,0.2,1), stroke 0.4s;
+}
+.gauge-center {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    text-align: center;
+}
+.gauge-center .g-pct { font-size: 30px; font-weight: 800; }
+.gauge-center .g-lbl { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* ================================================================
+   TABLE
+   ================================================================ */
+.table-wrap { overflow-x: auto; }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+th {
+    text-align: left;
+    padding: 10px 14px;
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    border-bottom: 2px solid var(--border);
+    background: var(--bg-section);
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+}
+th:hover { color: var(--accent); }
+td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+tr:hover td { background: var(--bg-hover); }
+tr:nth-child(even) td { background: var(--bg-table-stripe); }
+tr:nth-child(even):hover td { background: var(--bg-hover); }
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+.badge-success { background: var(--success-bg); color: var(--success); }
+.badge-warning { background: var(--warning-bg); color: var(--warning); }
+.badge-danger { background: var(--danger-bg); color: var(--danger); }
+
+.compliance-bar {
+    width: 80px; height: 6px;
+    border-radius: 3px;
+    background: var(--bg-section);
+    overflow: hidden;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 6px;
+}
+.compliance-bar .bar-inner {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.4s;
+}
+
+/* ================================================================
+   FILTERS BAR
+   ================================================================ */
+.filters-bar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+.filter-input {
+    padding: 8px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-input);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.15s;
+}
+.filter-input:focus { border-color: var(--accent); }
+.filter-input::placeholder { color: var(--text-muted); }
+
+/* ================================================================
+   DETAIL VIEW
+   ================================================================ */
+.detail-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+.detail-meta-item {
+    padding: 14px 16px;
+    background: var(--bg-section);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+.detail-meta-item .dm-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 0.4px;
+}
+.detail-meta-item .dm-value {
+    font-size: 16px;
+    font-weight: 700;
+    margin-top: 4px;
+}
+.detail-criteria-table th { font-size: 12px; }
+.detail-criteria-table td { font-size: 13px; }
+
+/* ================================================================
+   CHART CONTAINER
+   ================================================================ */
+.chart-card { margin-bottom: 16px; }
+.chart-container {
+    position: relative;
+    height: 280px;
+    padding: 10px;
+}
+
+/* ================================================================
+   EMPTY STATE
+   ================================================================ */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+}
+.empty-state .empty-icon { font-size: 48px; margin-bottom: 14px; }
+.empty-state h3 { font-size: 18px; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px; }
+.empty-state p { font-size: 14px; max-width: 340px; margin: 0 auto 16px; }
+
+/* ================================================================
+   TOAST
+   ================================================================ */
+.toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    padding: 12px 20px;
+    border-radius: 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-lg);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    z-index: 1000;
+    transform: translateY(80px);
+    opacity: 0;
+    transition: all 0.25s;
+    pointer-events: none;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast.t-success { border-left: 4px solid var(--success); }
+.toast.t-error { border-left: 4px solid var(--danger); }
+.toast.t-info { border-left: 4px solid var(--accent); }
+
+/* Modal */
+.modal-bg {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.45);
+    backdrop-filter: blur(3px);
+    z-index: 999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+.modal-bg.show { display: flex; }
+.modal-box {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: var(--shadow-lg);
+}
+.modal-box h3 { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+.modal-box p { font-size: 13px; color: var(--text-secondary); margin-bottom: 18px; }
+.modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
+
+/* Loader */
+.loader {
+    display: inline-block;
+    width: 20px; height: 20px;
+    border: 2px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ================================================================
+   RESPONSIVE — Mobile First
+   ================================================================ */
+.mobile-menu-btn {
+    display: none;
+    width: 36px; height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-card);
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+/* Bottom navigation for mobile */
+.mobile-bottom-nav {
+    display: none;
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--bg-card);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -2px 12px rgba(0,0,0,0.08);
+    z-index: 200;
+    padding: 6px 0 env(safe-area-inset-bottom, 6px);
+}
+.mobile-bottom-nav .mob-nav-items {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+.mob-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 600;
+    transition: all 0.15s;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+}
+.mob-nav-item .mob-icon { font-size: 20px; }
+.mob-nav-item.active { color: var(--accent); }
+.mob-nav-item:active { transform: scale(0.92); }
+
+/* Overlay for sidebar on mobile */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 99;
+}
+.sidebar-overlay.show { display: block; }
+
+@media (max-width: 768px) {
+    .sidebar { transform: translateX(-100%); width: 260px; }
+    .sidebar.open { transform: translateX(0); }
+    .main-content { margin-left: 0; padding-bottom: 72px; }
+    .mobile-bottom-nav { display: block; }
+    .mobile-menu-btn { display: flex !important; }
+
+    .page-header { padding: 12px 14px; gap: 8px; }
+    .page-header h2 { font-size: 16px; }
+    .page-body { padding: 12px 14px; }
+
+    .stats-row { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .stat-card { padding: 12px 14px; }
+    .stat-card .stat-value { font-size: 22px; }
+    .stat-card .stat-label { font-size: 10px; }
+
+    .form-grid { grid-template-columns: 1fr; gap: 10px; }
+
+    .card-header { padding: 12px 14px; font-size: 13px; }
+    .card-body { padding: 14px; }
+
+    /* Audit sections mobile */
+    .section-head { padding: 12px 14px; gap: 10px; }
+    .section-badge { width: 28px; height: 28px; font-size: 12px; border-radius: 6px; }
+    .section-head .s-title { font-size: 13px; }
+
+    .criteria-item {
+        flex-wrap: wrap;
+        padding: 10px 14px;
+        gap: 8px;
+    }
+    .c-text { font-size: 12px; width: calc(100% - 36px); }
+    .c-num { width: 20px; height: 20px; font-size: 10px; }
+    .c-opts {
+        width: 100%;
+        display: flex;
+        gap: 4px;
+    }
+    .opt-label span {
+        padding: 7px 12px;
+        font-size: 11px;
+        border-radius: 6px;
+    }
+    .c-comment-btn { width: 32px; height: 32px; }
+    .c-comment-row { padding: 0 14px 10px 14px; }
+
+    /* Filters mobile */
+    .filters-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+    .filter-input { width: 100% !important; padding: 10px 12px; font-size: 14px; }
+
+    /* Table mobile - card layout */
+    .table-wrap table thead { display: none; }
+    .table-wrap table tbody tr {
+        display: block;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin-bottom: 8px;
+    }
+    .table-wrap table tbody td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 4px 0;
+        border-bottom: none;
+        font-size: 13px;
+    }
+    .table-wrap table tbody td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        font-size: 11px;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+    }
+    tr:hover td, tr:nth-child(even) td, tr:nth-child(even):hover td { background: transparent; }
+
+    /* Detail meta mobile */
+    .detail-meta { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .detail-meta-item { padding: 10px 12px; }
+    .detail-meta-item .dm-value { font-size: 14px; }
+
+    /* Charts mobile */
+    div[style*="grid-template-columns:1fr 1fr"] {
+        display: flex !important;
+        flex-direction: column !important;
+    }
+    .chart-container { height: 220px; }
+
+    /* Gauge mobile */
+    .gauge-svg { width: 100px; height: 100px; }
+    .gauge-svg svg { width: 100px; height: 100px; }
+    .gauge-center .g-pct { font-size: 22px; }
+
+    /* Buttons mobile */
+    .btn { padding: 10px 16px; font-size: 13px; }
+    .btn-sm { padding: 8px 12px; }
+    .header-actions { gap: 4px; }
+    .header-actions .btn-sm { padding: 6px 8px; font-size: 11px; }
+
+    /* Toast mobile */
+    .toast { left: 14px; right: 14px; bottom: 80px; text-align: center; }
+}
+
+/* ================================================================
+   PRINT
+   ================================================================ */
+@media print {
+    .sidebar, .page-header, .filters-bar, .btn, .toast, .mobile-menu-btn { display: none !important; }
+    .main-content { margin-left: 0; }
+    .page-body { padding: 10px; }
+    .card { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; }
+}
+    </style>
+</head>
+<body>
+
+<!-- ============ SIDEBAR ============ -->
+<nav class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+        <h1>⚕️ CBAHI Audit</h1>
+        <div class="brand-sub">Medication Administration System</div>
+    </div>
+    <div class="sidebar-nav">
+        <div class="nav-item active" data-view="new" onclick="navigate('new')">
+            <span class="nav-icon">📝</span> New Audit
+        </div>
+        <div class="nav-item" data-view="history" onclick="navigate('history')">
+            <span class="nav-icon">📋</span> Audit History
+        </div>
+        <div class="nav-item" data-view="analytics" onclick="navigate('analytics')">
+            <span class="nav-icon">📊</span> Analytics
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-item" data-view="guide" onclick="navigate('guide')">
+            <span class="nav-icon">🔗</span> Integration Guide
+        </div>
+    </div>
+    <div class="sidebar-footer">
+        <button class="theme-btn" onclick="toggleTheme()">
+            <span id="themeIcon">🌙</span> <span id="themeLabel">Dark Mode</span>
+        </button>
+    </div>
+</nav>
+
+<!-- ============ MAIN ============ -->
+<div class="main-content">
+
+    <!-- ========= VIEW: NEW AUDIT ========= -->
+    <div class="view" id="view-new">
+        <div class="page-header">
+            <h2>
+                <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+                📝 New Audit
+            </h2>
+            <div class="header-actions">
+                <button class="btn btn-outline btn-sm" onclick="resetAuditForm()"><span class="ic">🗑️</span> Reset</button>
+            </div>
+        </div>
+        <div class="page-body">
+            <!-- Meta -->
+            <div class="card" style="margin-bottom:16px;">
+                <div class="card-header">📋 Audit Information</div>
+                <div class="card-body">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Unit / Ward</label>
+                            <select id="f-unit">
+                                <option value="">Select unit...</option>
+                                <option>ICU</option><option>CCU</option><option>NICU</option>
+                                <option>PICU</option><option>ER</option><option>Med-Surg</option>
+                                <option>OB-GYN</option><option>Pediatrics</option><option>Oncology</option>
+                                <option>Psychiatry</option><option>OR</option><option>PACU</option>
+                                <option>Dialysis</option><option>Rehab</option><option>Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Audit Date</label>
+                            <input type="date" id="f-date">
+                        </div>
+                        <div class="form-group">
+                            <label>Auditor Name</label>
+                            <input type="text" id="f-auditor" placeholder="Enter name">
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sections rendered by JS -->
+            <div id="auditSections"></div>
+
+            <!-- Live Summary -->
+            <div class="card" style="margin-top:16px;">
+                <div class="card-header">📊 Live Summary</div>
+                <div class="card-body">
+                    <div class="stats-row" style="margin-bottom:12px;">
+                        <div class="stat-card"><div class="stat-label">Applicable</div><div class="stat-value" id="ls-applicable" style="color:var(--accent)">0</div></div>
+                        <div class="stat-card"><div class="stat-label">Compliant</div><div class="stat-value" id="ls-compliant" style="color:var(--success)">0</div></div>
+                        <div class="stat-card"><div class="stat-label">Non-Compliant</div><div class="stat-value" id="ls-nc" style="color:var(--danger)">0</div></div>
+                        <div class="stat-card"><div class="stat-label">Compliance</div><div class="stat-value" id="ls-pct">—</div></div>
+                    </div>
+                    <div class="gauge-wrap">
+                        <div class="gauge-svg">
+                            <svg viewBox="0 0 130 130">
+                                <circle class="g-bg" cx="65" cy="65" r="55"></circle>
+                                <circle class="g-fill" id="lsGauge" cx="65" cy="65" r="55"
+                                    stroke-dasharray="345.58" stroke-dashoffset="345.58"></circle>
+                            </svg>
+                            <div class="gauge-center">
+                                <div class="g-pct" id="lsGaugePct">0%</div>
+                                <div class="g-lbl">Compliance</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit -->
+            <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+                <button class="btn btn-primary" onclick="submitAudit()" id="submitBtn">
+                    <span class="ic">✅</span> Submit & Save Audit
+                </button>
+                <button class="btn btn-outline" onclick="exportCurrentCSV()"><span class="ic">📊</span> Export CSV</button>
+                <button class="btn btn-outline" onclick="window.print()"><span class="ic">🖨️</span> Print</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========= VIEW: HISTORY ========= -->
+    <div class="view" id="view-history" style="display:none;">
+        <div class="page-header">
+            <h2>
+                <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+                📋 Audit History
+            </h2>
+            <div class="header-actions">
+                <button class="btn btn-outline btn-sm" onclick="exportHistoryCSV()"><span class="ic">📊</span> Export All</button>
+                <button class="btn btn-outline btn-sm" onclick="loadHistory()"><span class="ic">🔄</span> Refresh</button>
+            </div>
+        </div>
+        <div class="page-body">
+            <div class="filters-bar">
+                <input class="filter-input" type="text" id="hf-search" placeholder="🔍 Search auditor or unit..." oninput="filterHistory()" style="width:220px;">
+                <select class="filter-input" id="hf-unit" onchange="filterHistory()">
+                    <option value="">All Units</option>
+                </select>
+                <select class="filter-input" id="hf-month" onchange="filterHistory()">
+                    <option value="">All Months</option>
+                </select>
+                <select class="filter-input" id="hf-status" onchange="filterHistory()">
+                    <option value="">All Status</option>
+                    <option value="pass">Pass (≥90%)</option>
+                    <option value="warning">Needs Improvement (70-89%)</option>
+                    <option value="fail">Fail (<70%)</option>
+                </select>
+            </div>
+
+            <div class="stats-row" id="historyStats"></div>
+
+            <div class="card">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th onclick="sortHistory('date')">Date ↕</th>
+                                <th onclick="sortHistory('unit')">Unit ↕</th>
+                                <th onclick="sortHistory('auditor')">Auditor ↕</th>
+                                <th onclick="sortHistory('compliance')">Compliance ↕</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========= VIEW: DETAIL ========= -->
+    <div class="view" id="view-detail" style="display:none;">
+        <div class="page-header">
+            <h2>
+                <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+                🔍 Audit Detail
+            </h2>
+            <div class="header-actions">
+                <button class="btn btn-outline btn-sm" onclick="navigate('history')"><span class="ic">←</span> Back</button>
+                <button class="btn btn-outline btn-sm" onclick="printDetail()"><span class="ic">🖨️</span> Print</button>
+                <button class="btn btn-danger btn-sm" onclick="confirmDeleteAudit()"><span class="ic">🗑️</span> Delete</button>
+            </div>
+        </div>
+        <div class="page-body" id="detailContent"></div>
+    </div>
+
+    <!-- ========= VIEW: ANALYTICS ========= -->
+    <div class="view" id="view-analytics" style="display:none;">
+        <div class="page-header">
+            <h2>
+                <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+                📊 Analytics Dashboard
+            </h2>
+            <div class="header-actions">
+                <select class="filter-input" id="af-period" onchange="loadAnalytics()" style="font-size:12px;">
+                    <option value="all">All Time</option>
+                    <option value="30">Last 30 Days</option>
+                    <option value="90">Last 90 Days</option>
+                    <option value="180">Last 6 Months</option>
+                </select>
+                <button class="btn btn-outline btn-sm" onclick="loadAnalytics()"><span class="ic">🔄</span> Refresh</button>
+            </div>
+        </div>
+        <div class="page-body">
+            <div class="stats-row" id="analyticsStats"></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                <div class="card chart-card">
+                    <div class="card-header">📈 Compliance Trend</div>
+                    <div class="card-body"><div class="chart-container"><canvas id="chartTrend"></canvas></div></div>
+                </div>
+                <div class="card chart-card">
+                    <div class="card-header">🏥 Compliance by Unit</div>
+                    <div class="card-body"><div class="chart-container"><canvas id="chartUnits"></canvas></div></div>
+                </div>
+            </div>
+            <div class="card" style="margin-top:16px;">
+                <div class="card-header">⚠️ Top Non-Compliant Criteria</div>
+                <div class="card-body">
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>Criteria</th><th>Section</th><th>Failures</th><th>Rate</th></tr></thead>
+                            <tbody id="topNCBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========= VIEW: GUIDE ========= -->
+    <div class="view" id="view-guide" style="display:none;">
+        <div class="page-header">
+            <h2>
+                <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+                🔗 Integration Guide
+            </h2>
+        </div>
+        <div class="page-body" id="guideContent"></div>
+    </div>
+
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+<!-- Modal -->
+<div class="modal-bg" id="modal">
+    <div class="modal-box" id="modalBox"></div>
+</div>
+
+<!-- Chart.js from local file -->
+<script src="/chart.js"></script>
+<script>
+/* ================================================================
+   AUDIT DATA DEFINITION
+   ================================================================ */
+const SECTIONS = [
+    { id:'A', title:'Patient Identification (IPSG)', criteria:[
+        'Two patient identifiers used before medication administration',
+        'Patient identification band present and accurate',
+        'Patient involved in identification process when possible'
+    ]},
+    { id:'B', title:'Medication Verification', criteria:[
+        'Medication order verified against physician order',
+        'Allergy status verified before administration',
+        'Expiry date checked before administration',
+        'Medication stored appropriately prior to administration'
+    ]},
+    { id:'C', title:'Rights of Medication Administration', criteria:[
+        'Right Patient','Right Medication','Right Dose','Right Route','Right Time'
+    ]},
+    { id:'D', title:'CLMA Compliance', criteria:[
+        'Patient wristband scanned',
+        'Medication barcode scanned',
+        'No barcode workarounds observed',
+        'Overrides appropriately justified and documented'
+    ]},
+    { id:'E', title:'High-Alert Medication Safety', criteria:[
+        'Independent Double Check completed (if applicable)',
+        'High-alert medication policy followed',
+        'Correct concentration/dilution used',
+        'Medication label complete and accurate',
+        'Smart pump/drug library used when required'
+    ]},
+    { id:'F', title:'Infection Prevention', criteria:[
+        'Hand hygiene performed before medication preparation',
+        'Aseptic technique maintained',
+        'Medication preparation area clean and organized'
+    ]},
+    { id:'G', title:'Documentation & Communication', criteria:[
+        'Medication documented immediately after administration',
+        'Patient education provided when appropriate',
+        'Adverse effects monitored and documented',
+        'Variances/errors reported according to policy'
+    ]}
+];
+
+const API_BASE = window.location.origin;
+let allAudits = [];
+let currentDetailId = null;
+let historySortKey = 'date';
+let historySortAsc = false;
+let chartTrendInstance = null;
+let chartUnitsInstance = null;
+
+/* ================================================================
+   INIT
+   ================================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('f-date').valueAsDate = new Date();
+    const savedTheme = localStorage.getItem('cbahi_theme');
+    if (savedTheme === 'dark') applyTheme('dark');
+    renderAuditSections();
+    handleHashNavigation();
+    window.addEventListener('hashchange', handleHashNavigation);
+});
+
+/* ================================================================
+   NAVIGATION (Hash-based SPA)
+   ================================================================ */
+function navigate(view, param) {
+    if (param) {
+        window.location.hash = `#${view}/${param}`;
+    } else {
+        window.location.hash = `#${view}`;
+    }
+}
+
+function handleHashNavigation() {
+    const hash = window.location.hash.slice(1) || 'new';
+    const [view, param] = hash.split('/');
+    showView(view, param);
+}
+
+function showView(name, param) {
+    // Hide all views
+    document.querySelectorAll('.view').forEach(v => v.style.display = 'none');
+    // Deactivate nav
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+
+    const viewEl = document.getElementById(`view-${name}`);
+    if (viewEl) {
+        viewEl.style.display = '';
+        const navItem = document.querySelector(`.nav-item[data-view="${name}"]`);
+        if (navItem) navItem.classList.add('active');
+    }
+
+    // Load data for views
+    if (name === 'history') loadHistory();
+    if (name === 'analytics') loadAnalytics();
+    if (name === 'detail' && param) loadDetail(param);
+    if (name === 'guide') renderGuide();
+
+    // Close mobile sidebar
+    document.getElementById('sidebar').classList.remove('open');
+    const overlay = document.getElementById('sidebarOverlay');
+    if (overlay) overlay.classList.remove('show');
+
+    // Update mobile bottom nav
+    document.querySelectorAll('.mob-nav-item').forEach(n => {
+        n.classList.toggle('active', n.getAttribute('data-view') === name);
+    });
+}
+
+function toggleSidebar() {
+    const sb = document.getElementById('sidebar');
+    const ov = document.getElementById('sidebarOverlay');
+    sb.classList.toggle('open');
+    if (ov) ov.classList.toggle('show', sb.classList.contains('open'));
+}
+
+/* ================================================================
+   RENDER AUDIT FORM SECTIONS
+   ================================================================ */
+function renderAuditSections() {
+    const container = document.getElementById('auditSections');
+    container.innerHTML = SECTIONS.map(s => `
+        <div class="audit-section" id="sec-${s.id}">
+            <div class="section-head" onclick="this.parentElement.classList.toggle('collapsed')">
+                <div class="section-badge">${s.id}</div>
+                <div class="s-title">${s.title}</div>
+                <div class="s-count" id="cnt-${s.id}">0/${s.criteria.length}</div>
+                <div class="s-chevron">▼</div>
+            </div>
+            <div class="section-body">
+                ${s.criteria.map((c,i) => `
+                    <div class="criteria-item" id="ci-${s.id}-${i}">
+                        <div class="c-num">${i+1}</div>
+                        <div class="c-text">${c}</div>
+                        <div class="c-opts">
+                            <label class="opt-label"><input type="radio" name="q-${s.id}-${i}" value="compliant" onchange="onRadio('${s.id}',${i})"><span>✅ C</span></label>
+                            <label class="opt-label"><input type="radio" name="q-${s.id}-${i}" value="non-compliant" onchange="onRadio('${s.id}',${i})"><span>❌ NC</span></label>
+                            <label class="opt-label"><input type="radio" name="q-${s.id}-${i}" value="na" onchange="onRadio('${s.id}',${i})"><span>➖ N/A</span></label>
+                        </div>
+                        <button class="c-comment-btn" onclick="toggleCmt('${s.id}',${i})" title="Comment">💬</button>
+                    </div>
+                    <div class="c-comment-row" id="cmt-${s.id}-${i}">
+                        <textarea placeholder="Add comment..." id="cmtxt-${s.id}-${i}"></textarea>
+                    </div>
+                `).join('')}
+            </div>
+        </div>
+    `).join('');
+}
+
+function toggleCmt(sid, idx) {
+    const row = document.getElementById(`cmt-${sid}-${idx}`);
+    const btn = document.querySelector(`#ci-${sid}-${idx} .c-comment-btn`);
+    row.classList.toggle('show');
+    btn.classList.toggle('active', row.classList.contains('show'));
+    if (row.classList.contains('show')) row.querySelector('textarea').focus();
+}
+
+function onRadio(sid, idx) {
+    const item = document.getElementById(`ci-${sid}-${idx}`);
+    const val = document.querySelector(`input[name="q-${sid}-${idx}"]:checked`)?.value;
+    item.classList.remove('marked-compliant','marked-non-compliant','marked-na');
+    if (val) item.classList.add(`marked-${val}`);
+    updateSectionCount(sid);
+    updateLiveSummary();
+}
+
+function updateSectionCount(sid) {
+    const section = SECTIONS.find(s => s.id === sid);
+    let answered = 0;
+    section.criteria.forEach((_,i) => {
+        if (document.querySelector(`input[name="q-${sid}-${i}"]:checked`)) answered++;
+    });
+    document.getElementById(`cnt-${sid}`).textContent = `${answered}/${section.criteria.length}`;
+}
+
+function updateLiveSummary() {
+    let applicable = 0, compliant = 0, nc = 0;
+    SECTIONS.forEach(s => {
+        s.criteria.forEach((_,i) => {
+            const v = document.querySelector(`input[name="q-${s.id}-${i}"]:checked`)?.value;
+            if (v === 'compliant') { compliant++; applicable++; }
+            else if (v === 'non-compliant') { nc++; applicable++; }
+        });
+    });
+    const pct = applicable > 0 ? Math.round(compliant / applicable * 100) : 0;
+    document.getElementById('ls-applicable').textContent = applicable;
+    document.getElementById('ls-compliant').textContent = compliant;
+    document.getElementById('ls-nc').textContent = nc;
+    document.getElementById('ls-pct').textContent = applicable > 0 ? pct + '%' : '—';
+    document.getElementById('ls-pct').style.color = pct >= 90 ? 'var(--success)' : pct >= 70 ? 'var(--warning)' : applicable > 0 ? 'var(--danger)' : 'var(--text-primary)';
+
+    // Gauge
+    const circ = 2 * Math.PI * 55;
+    const off = circ - (pct / 100) * circ;
+    const g = document.getElementById('lsGauge');
+    g.style.strokeDashoffset = off;
+    g.style.stroke = pct >= 90 ? 'var(--success)' : pct >= 70 ? 'var(--warning)' : applicable > 0 ? 'var(--danger)' : 'var(--accent)';
+    document.getElementById('lsGaugePct').textContent = (applicable > 0 ? pct : 0) + '%';
+}
+
+/* ================================================================
+   COLLECT FORM DATA
+   ================================================================ */
+function collectFormData() {
+    const data = {
+        unit: document.getElementById('f-unit').value,
+        date: document.getElementById('f-date').value,
+        auditor: document.getElementById('f-auditor').value.trim(),
+        sections: [],
+        summary: {}
+    };
+    let applicable = 0, compliant = 0, nc = 0;
+    SECTIONS.forEach(s => {
+        const sec = { id: s.id, title: s.title, criteria: [] };
+        s.criteria.forEach((c, i) => {
+            const v = document.querySelector(`input[name="q-${s.id}-${i}"]:checked`)?.value || 'unanswered';
+            const comment = document.getElementById(`cmtxt-${s.id}-${i}`).value.trim();
+            sec.criteria.push({ text: c, status: v, comment });
+            if (v === 'compliant') { compliant++; applicable++; }
+            if (v === 'non-compliant') { nc++; applicable++; }
+        });
+        data.sections.push(sec);
+    });
+    data.summary = { applicable, compliant, nonCompliant: nc, compliancePercent: applicable > 0 ? Math.round(compliant / applicable * 100) : 0 };
+    return data;
+}
+
+/* ================================================================
+   SUBMIT AUDIT (Save to server)
+   ================================================================ */
+async function submitAudit() {
+    const data = collectFormData();
+    // Validate
+    const errors = [];
+    if (!data.unit) errors.push('Select a unit');
+    if (!data.date) errors.push('Enter the audit date');
+    if (!data.auditor) errors.push('Enter auditor name');
+    let unanswered = 0;
+    data.sections.forEach(s => s.criteria.forEach(c => { if (c.status === 'unanswered') unanswered++; }));
+    if (unanswered > 0) errors.push(`${unanswered} criteria not answered`);
+    if (errors.length) { toast('⚠️ ' + errors.join(' • '), 'error', 4000); return; }
+
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="loader"></span> Saving...';
+
+    try {
+        const res = await fetch(`${API_BASE}/api/audit/save`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+        const result = await res.json();
+        if (res.ok) {
+            toast('✅ Audit saved successfully!', 'success');
+            setTimeout(() => navigate('detail', result.id), 800);
+        } else {
+            toast('❌ ' + (result.error || 'Save failed'), 'error');
+        }
+    } catch (e) {
+        toast('❌ Server connection failed. Is the server running?', 'error', 5000);
+    }
+    btn.disabled = false;
+    btn.innerHTML = '<span class="ic">✅</span> Submit & Save Audit';
+}
+
+function resetAuditForm() {
+    showModal('Reset Form?', 'This will clear all fields. Continue?', [
+        { label: 'Cancel', cls: 'btn-outline', action: closeModal },
+        { label: 'Reset', cls: 'btn-danger', action: () => {
+            document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+            document.querySelectorAll('.c-comment-row textarea').forEach(t => t.value = '');
+            document.querySelectorAll('.c-comment-row').forEach(r => r.classList.remove('show'));
+            document.querySelectorAll('.c-comment-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.criteria-item').forEach(c => c.classList.remove('marked-compliant','marked-non-compliant','marked-na'));
+            document.getElementById('f-unit').value = '';
+            document.getElementById('f-date').valueAsDate = new Date();
+            document.getElementById('f-auditor').value = '';
+            SECTIONS.forEach(s => updateSectionCount(s.id));
+            updateLiveSummary();
+            closeModal();
+            toast('🗑️ Form reset', 'info');
+        }}
+    ]);
+}
+
+/* ================================================================
+   HISTORY VIEW
+   ================================================================ */
+async function loadHistory() {
+    try {
+        const res = await fetch(`${API_BASE}/api/audit/list`);
+        const db = await res.json();
+        allAudits = db.audits || [];
+        populateUnitFilter();
+        filterHistory();
+    } catch(e) {
+        document.getElementById('historyBody').innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--danger);padding:30px;">❌ Failed to connect to server</td></tr>';
+    }
+}
+
+function populateUnitFilter() {
+    const units = [...new Set(allAudits.map(a => a.unit).filter(Boolean))].sort();
+    const sel = document.getElementById('hf-unit');
+    const current = sel.value;
+    sel.innerHTML = '<option value="">All Units</option>' + units.map(u => `<option value="${u}">${u}</option>`).join('');
+    sel.value = current;
+    populateMonthFilter();
+}
+
+function populateMonthFilter() {
+    const months = [...new Set(allAudits.map(a => {
+        if (!a.date) return null;
+        return a.date.substring(0, 7); // YYYY-MM
+    }).filter(Boolean))].sort().reverse();
+    const sel = document.getElementById('hf-month');
+    const current = sel.value;
+    const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    sel.innerHTML = '<option value="">All Months</option>' + months.map(m => {
+        const [y, mo] = m.split('-');
+        const label = `${monthNames[parseInt(mo)-1]} ${y}`;
+        return `<option value="${m}">${label}</option>`;
+    }).join('');
+    sel.value = current;
+}
+
+function filterHistory() {
+    const search = document.getElementById('hf-search').value.toLowerCase();
+    const unit = document.getElementById('hf-unit').value;
+    const month = document.getElementById('hf-month').value;
+    const status = document.getElementById('hf-status').value;
+
+    let filtered = allAudits.filter(a => {
+        if (search && !(a.auditor||'').toLowerCase().includes(search) && !(a.unit||'').toLowerCase().includes(search)) return false;
+        if (unit && a.unit !== unit) return false;
+        if (month && !(a.date||'').startsWith(month)) return false;
+        const pct = a.summary?.compliancePercent ?? 0;
+        if (status === 'pass' && pct < 90) return false;
+        if (status === 'warning' && (pct < 70 || pct >= 90)) return false;
+        if (status === 'fail' && pct >= 70) return false;
+        return true;
+    });
+
+    // Sort
+    filtered.sort((a, b) => {
+        let va, vb;
+        if (historySortKey === 'date') { va = a.date||''; vb = b.date||''; }
+        else if (historySortKey === 'unit') { va = a.unit||''; vb = b.unit||''; }
+        else if (historySortKey === 'auditor') { va = a.auditor||''; vb = b.auditor||''; }
+        else if (historySortKey === 'compliance') { va = a.summary?.compliancePercent||0; vb = b.summary?.compliancePercent||0; }
+        if (typeof va === 'string') return historySortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+        return historySortAsc ? va - vb : vb - va;
+    });
+
+    // Stats
+    const totalAudits = filtered.length;
+    const avgPct = totalAudits > 0 ? Math.round(filtered.reduce((s,a) => s + (a.summary?.compliancePercent||0), 0) / totalAudits) : 0;
+    const passCount = filtered.filter(a => (a.summary?.compliancePercent||0) >= 90).length;
+    const failCount = filtered.filter(a => (a.summary?.compliancePercent||0) < 70).length;
+
+    document.getElementById('historyStats').innerHTML = `
+        <div class="stat-card"><div class="stat-label">Total Audits</div><div class="stat-value" style="color:var(--accent)">${totalAudits}</div></div>
+        <div class="stat-card"><div class="stat-label">Avg. Compliance</div><div class="stat-value" style="color:${avgPct>=90?'var(--success)':avgPct>=70?'var(--warning)':'var(--danger)'}">${totalAudits>0?avgPct+'%':'—'}</div></div>
+        <div class="stat-card"><div class="stat-label">Pass (≥90%)</div><div class="stat-value" style="color:var(--success)">${passCount}</div></div>
+        <div class="stat-card"><div class="stat-label">Fail (<70%)</div><div class="stat-value" style="color:var(--danger)">${failCount}</div></div>
+    `;
+
+    // Table
+    if (filtered.length === 0) {
+        document.getElementById('historyBody').innerHTML = `<tr><td colspan="6"><div class="empty-state"><div class="empty-icon">📋</div><h3>No audits found</h3><p>Create your first audit or adjust filters.</p><button class="btn btn-primary btn-sm" onclick="navigate('new')">📝 New Audit</button></div></td></tr>`;
+        return;
+    }
+
+    document.getElementById('historyBody').innerHTML = filtered.map(a => {
+        const pct = a.summary?.compliancePercent ?? 0;
+        const barColor = pct >= 90 ? 'var(--success)' : pct >= 70 ? 'var(--warning)' : 'var(--danger)';
+        const badgeCls = pct >= 90 ? 'badge-success' : pct >= 70 ? 'badge-warning' : 'badge-danger';
+        const statusText = pct >= 90 ? 'Pass' : pct >= 70 ? 'Warning' : 'Fail';
+        return `<tr style="cursor:pointer;" onclick="navigate('detail','${a.id}')">
+            <td data-label="Date"><strong>${a.date || '—'}</strong></td>
+            <td data-label="Unit">${a.unit || '—'}</td>
+            <td data-label="Auditor">${a.auditor || '—'}</td>
+            <td data-label="Compliance">
+                <div class="compliance-bar"><div class="bar-inner" style="width:${pct}%;background:${barColor}"></div></div>
+                <strong>${pct}%</strong>
+            </td>
+            <td data-label="Status"><span class="badge ${badgeCls}">${statusText}</span></td>
+            <td data-label="Actions">
+                <button class="btn btn-outline btn-sm" onclick="event.stopPropagation();navigate('detail','${a.id}')" title="View">🔍</button>
+                <button class="btn btn-danger btn-sm" onclick="event.stopPropagation();deleteAudit('${a.id}')" title="Delete" style="margin-left:4px;">🗑️</button>
+            </td>
+        </tr>`;
+    }).join('');
+}
+
+function sortHistory(key) {
+    if (historySortKey === key) historySortAsc = !historySortAsc;
+    else { historySortKey = key; historySortAsc = true; }
+    filterHistory();
+}
+
+/* ================================================================
+   DETAIL VIEW
+   ================================================================ */
+async function loadDetail(id) {
+    currentDetailId = id;
+    const container = document.getElementById('detailContent');
+    container.innerHTML = '<div style="text-align:center;padding:40px;"><div class="loader" style="width:30px;height:30px;"></div></div>';
+
+    try {
+        const res = await fetch(`${API_BASE}/api/audit/get/${id}`);
+        if (!res.ok) throw new Error('Not found');
+        const audit = await res.json();
+        renderDetail(audit);
+    } catch(e) {
+        container.innerHTML = '<div class="empty-state"><div class="empty-icon">❌</div><h3>Audit not found</h3><p>The audit may have been deleted.</p><button class="btn btn-primary btn-sm" onclick="navigate(\'history\')">← Back to History</button></div>';
+    }
+}
+
+function renderDetail(a) {
+    const pct = a.summary?.compliancePercent ?? 0;
+    const statusColor = pct >= 90 ? 'var(--success)' : pct >= 70 ? 'var(--warning)' : 'var(--danger)';
+    const statusLabel = pct >= 90 ? '✅ Pass' : pct >= 70 ? '⚠️ Needs Improvement' : '❌ Fail';
+
+    let html = `
+        <div class="detail-meta">
+            <div class="detail-meta-item"><div class="dm-label">Unit</div><div class="dm-value">${a.unit||'—'}</div></div>
+            <div class="detail-meta-item"><div class="dm-label">Date</div><div class="dm-value">${a.date||'—'}</div></div>
+            <div class="detail-meta-item"><div class="dm-label">Auditor</div><div class="dm-value">${a.auditor||'—'}</div></div>
+            <div class="detail-meta-item"><div class="dm-label">Compliance</div><div class="dm-value" style="color:${statusColor};font-size:24px;">${pct}%</div></div>
+            <div class="detail-meta-item"><div class="dm-label">Status</div><div class="dm-value">${statusLabel}</div></div>
+        </div>
+
+        <div class="stats-row" style="margin-bottom:20px;">
+            <div class="stat-card"><div class="stat-label">Applicable</div><div class="stat-value" style="color:var(--accent)">${a.summary?.applicable??0}</div></div>
+            <div class="stat-card"><div class="stat-label">Compliant</div><div class="stat-value" style="color:var(--success)">${a.summary?.compliant??0}</div></div>
+            <div class="stat-card"><div class="stat-label">Non-Compliant</div><div class="stat-value" style="color:var(--danger)">${a.summary?.nonCompliant??0}</div></div>
+        </div>
+    `;
+
+    (a.sections || []).forEach(sec => {
+        html += `<div class="card" style="margin-bottom:12px;">
+            <div class="card-header"><span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:6px;background:var(--accent-gradient);color:#fff;font-weight:800;font-size:12px;margin-right:8px;">${sec.id}</span> ${sec.title}</div>
+            <div class="table-wrap"><table class="detail-criteria-table"><thead><tr><th>#</th><th>Criteria</th><th>Status</th><th>Comment</th></tr></thead><tbody>`;
+        sec.criteria.forEach((c, i) => {
+            const statusBadge = c.status === 'compliant' ? '<span class="badge badge-success">✅ Compliant</span>'
+                : c.status === 'non-compliant' ? '<span class="badge badge-danger">❌ Non-Compliant</span>'
+                : c.status === 'na' ? '<span class="badge" style="background:var(--bg-section);color:var(--text-muted);">➖ N/A</span>'
+                : '<span style="color:var(--text-muted);">—</span>';
+            html += `<tr><td>${i+1}</td><td>${c.text}</td><td>${statusBadge}</td><td style="color:var(--text-secondary);font-size:12px;">${c.comment||'—'}</td></tr>`;
+        });
+        html += `</tbody></table></div></div>`;
+    });
+
+    document.getElementById('detailContent').innerHTML = html;
+}
+
+function confirmDeleteAudit() {
+    if (!currentDetailId) return;
+    showModal('Delete Audit?', 'This audit will be permanently deleted.', [
+        { label: 'Cancel', cls: 'btn-outline', action: closeModal },
+        { label: 'Delete', cls: 'btn-danger', action: () => { deleteAudit(currentDetailId); closeModal(); } }
+    ]);
+}
+
+async function deleteAudit(id) {
+    try {
+        const res = await fetch(`${API_BASE}/api/audit/delete/${id}`, { method: 'DELETE' });
+        if (res.ok) {
+            toast('🗑️ Audit deleted', 'info');
+            navigate('history');
+        } else {
+            toast('❌ Delete failed', 'error');
+        }
+    } catch(e) {
+        toast('❌ Server connection failed', 'error');
+    }
+}
+
+function printDetail() { window.print(); }
+
+/* ================================================================
+   ANALYTICS
+   ================================================================ */
+async function loadAnalytics() {
+    try {
+        const res = await fetch(`${API_BASE}/api/audit/list`);
+        const db = await res.json();
+        let audits = db.audits || [];
+
+        // Period filter
+        const period = document.getElementById('af-period').value;
+        if (period !== 'all') {
+            const cutoff = new Date();
+            cutoff.setDate(cutoff.getDate() - parseInt(period));
+            audits = audits.filter(a => new Date(a.date) >= cutoff);
+        }
+
+        renderAnalyticsStats(audits);
+        renderTrendChart(audits);
+        renderUnitsChart(audits);
+        renderTopNC(audits);
+    } catch(e) {
+        document.getElementById('analyticsStats').innerHTML = '<div class="stat-card" style="grid-column:1/-1;text-align:center;color:var(--danger);padding:20px;">❌ Failed to load data</div>';
+    }
+}
+
+function renderAnalyticsStats(audits) {
+    const total = audits.length;
+    const avgPct = total > 0 ? Math.round(audits.reduce((s,a) => s + (a.summary?.compliancePercent||0), 0) / total) : 0;
+    const totalCriteria = audits.reduce((s,a) => s + (a.summary?.applicable||0), 0);
+    const totalNC = audits.reduce((s,a) => s + (a.summary?.nonCompliant||0), 0);
+    const units = new Set(audits.map(a => a.unit)).size;
+
+    document.getElementById('analyticsStats').innerHTML = `
+        <div class="stat-card"><div class="stat-label">Total Audits</div><div class="stat-value" style="color:var(--accent)">${total}</div></div>
+        <div class="stat-card"><div class="stat-label">Avg. Compliance</div><div class="stat-value" style="color:${avgPct>=90?'var(--success)':avgPct>=70?'var(--warning)':'var(--danger)'}">${total>0?avgPct+'%':'—'}</div></div>
+        <div class="stat-card"><div class="stat-label">Criteria Evaluated</div><div class="stat-value" style="color:var(--info)">${totalCriteria}</div></div>
+        <div class="stat-card"><div class="stat-label">Total Failures</div><div class="stat-value" style="color:var(--danger)">${totalNC}</div></div>
+        <div class="stat-card"><div class="stat-label">Units Covered</div><div class="stat-value" style="color:var(--accent)">${units}</div></div>
+    `;
+}
+
+function renderTrendChart(audits) {
+    const sorted = [...audits].sort((a,b) => (a.date||'').localeCompare(b.date||''));
+    const labels = sorted.map(a => a.date || '?');
+    const data = sorted.map(a => a.summary?.compliancePercent || 0);
+
+    if (chartTrendInstance) chartTrendInstance.destroy();
+    const ctx = document.getElementById('chartTrend');
+    if (!ctx) return;
+    chartTrendInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels,
+            datasets: [{
+                label: 'Compliance %',
+                data,
+                borderColor: '#6366f1',
+                backgroundColor: 'rgba(99,102,241,0.1)',
+                fill: true,
+                tension: 0.3,
+                pointRadius: 4,
+                pointBackgroundColor: '#6366f1'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: { min: 0, max: 100, ticks: { callback: v => v + '%' } }
+            },
+            plugins: { legend: { display: false } }
+        }
+    });
+}
+
+function renderUnitsChart(audits) {
+    const unitMap = {};
+    audits.forEach(a => {
+        if (!a.unit) return;
+        if (!unitMap[a.unit]) unitMap[a.unit] = { sum: 0, count: 0 };
+        unitMap[a.unit].sum += a.summary?.compliancePercent || 0;
+        unitMap[a.unit].count++;
+    });
+    const labels = Object.keys(unitMap).sort();
+    const data = labels.map(u => Math.round(unitMap[u].sum / unitMap[u].count));
+    const colors = data.map(v => v >= 90 ? '#10b981' : v >= 70 ? '#f59e0b' : '#ef4444');
+
+    if (chartUnitsInstance) chartUnitsInstance.destroy();
+    const ctx = document.getElementById('chartUnits');
+    if (!ctx) return;
+    chartUnitsInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels,
+            datasets: [{
+                label: 'Avg Compliance %',
+                data,
+                backgroundColor: colors,
+                borderRadius: 6,
+                borderSkipped: false
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: { min: 0, max: 100, ticks: { callback: v => v + '%' } }
+            },
+            plugins: { legend: { display: false } }
+        }
+    });
+}
+
+function renderTopNC(audits) {
+    const criteriaMap = {};
+    let totalAudits = audits.length;
+    audits.forEach(a => {
+        (a.sections||[]).forEach(sec => {
+            sec.criteria.forEach(c => {
+                const key = `${sec.id}|${c.text}`;
+                if (!criteriaMap[key]) criteriaMap[key] = { text: c.text, section: sec.id + ': ' + sec.title, failures: 0 };
+                if (c.status === 'non-compliant') criteriaMap[key].failures++;
+            });
+        });
+    });
+
+    const sorted = Object.values(criteriaMap).sort((a,b) => b.failures - a.failures).slice(0, 8);
+    const tbody = document.getElementById('topNCBody');
+    if (sorted.length === 0 || sorted[0].failures === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:20px;">No non-compliant criteria found 🎉</td></tr>';
+        return;
+    }
+    tbody.innerHTML = sorted.filter(c => c.failures > 0).map(c => {
+        const rate = totalAudits > 0 ? Math.round(c.failures / totalAudits * 100) : 0;
+        return `<tr>
+            <td><strong>${c.text}</strong></td>
+            <td style="font-size:12px;color:var(--text-secondary);">${c.section}</td>
+            <td><span class="badge badge-danger">${c.failures}</span></td>
+            <td>
+                <div class="compliance-bar" style="width:60px;"><div class="bar-inner" style="width:${rate}%;background:var(--danger);"></div></div>
+                ${rate}%
+            </td>
+        </tr>`;
+    }).join('');
+}
+
+/* ================================================================
+   GUIDE VIEW
+   ================================================================ */
+function renderGuide() {
+    document.getElementById('guideContent').innerHTML = `
+        <div class="card" style="margin-bottom:16px;">
+            <div class="card-header">1️⃣ How This System Works</div>
+            <div class="card-body" style="font-size:14px;color:var(--text-secondary);line-height:1.8;">
+                <p>This system saves all audit data to a <strong>JSON database</strong> on your server (<code>cbahi_audit_db.json</code>). Every audit is permanently stored and can be retrieved at any time.</p>
+                <ul style="margin:10px 0;padding-left:20px;">
+                    <li><strong>New Audit</strong> — Fill the form and click Submit. Data is sent to the server.</li>
+                    <li><strong>History</strong> — Browse, search, filter, and sort all past audits.</li>
+                    <li><strong>Detail</strong> — Click any audit to view full details with all criteria.</li>
+                    <li><strong>Analytics</strong> — See compliance trends, unit comparisons, and failure patterns.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="card" style="margin-bottom:16px;">
+            <div class="card-header">2️⃣ Microsoft Forms Setup</div>
+            <div class="card-body" style="font-size:13px;color:var(--text-secondary);line-height:1.8;">
+                <ol style="padding-left:20px;">
+                    <li>Go to <strong>forms.office.com</strong> → New Form → Title: "Medication Administration Audit"</li>
+                    <li>Add <strong>Unit</strong> (Choice/Dropdown), <strong>Date</strong> (Date), <strong>Auditor</strong> (Text)</li>
+                    <li>For each criteria: add a <strong>Choice</strong> question with options: Compliant / Non-Compliant / N/A</li>
+                    <li>Add optional <strong>Text</strong> fields for comments</li>
+                </ol>
+            </div>
+        </div>
+        <div class="card" style="margin-bottom:16px;">
+            <div class="card-header">3️⃣ Power Automate Flow</div>
+            <div class="card-body" style="font-size:13px;color:var(--text-secondary);line-height:1.8;">
+                <ol style="padding-left:20px;">
+                    <li>Go to <strong>flow.microsoft.com</strong> → Create → Automated cloud flow</li>
+                    <li>Trigger: <strong>"When a new response is submitted"</strong> (Microsoft Forms)</li>
+                    <li>Action: <strong>"Get response details"</strong></li>
+                    <li>Action: <strong>"Add a row to Excel"</strong> or <strong>"Create item in SharePoint"</strong></li>
+                    <li>Optional: Add <strong>Condition</strong> → If compliance &lt; 80% → <strong>Send email</strong> notification</li>
+                </ol>
+            </div>
+        </div>
+        <div class="card" style="margin-bottom:16px;">
+            <div class="card-header">4️⃣ HTTP Trigger (Advanced)</div>
+            <div class="card-body" style="font-size:13px;color:var(--text-secondary);line-height:1.8;">
+                <p>Create a Power Automate flow with <strong>"When an HTTP request is received"</strong> trigger. Use the JSON schema from your audit data to map fields to SharePoint/Excel.</p>
+                <p style="margin-top:10px;">The system API endpoint is: <code>POST /api/audit/save</code></p>
+                <p>You can export any audit as JSON from the detail view.</p>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header">5️⃣ SharePoint List Columns</div>
+            <div class="card-body">
+                <table><thead><tr><th>Column</th><th>Type</th></tr></thead><tbody>
+                    <tr><td>Unit</td><td>Choice</td></tr>
+                    <tr><td>AuditDate</td><td>Date</td></tr>
+                    <tr><td>AuditorName</td><td>Text</td></tr>
+                    <tr><td>CompliancePercent</td><td>Number</td></tr>
+                    <tr><td>TotalApplicable</td><td>Number</td></tr>
+                    <tr><td>TotalCompliant</td><td>Number</td></tr>
+                    <tr><td>TotalNonCompliant</td><td>Number</td></tr>
+                    <tr><td>OverallStatus</td><td>Choice (Pass/Warning/Fail)</td></tr>
+                    <tr><td>NonCompliantDetails</td><td>Multiple Lines</td></tr>
+                </tbody></table>
+            </div>
+        </div>
+    `;
+}
+
+/* ================================================================
+   EXPORT CSV
+   ================================================================ */
+function exportCurrentCSV() {
+    const data = collectFormData();
+    downloadCSV(buildCSVRows([data]), `Audit_${data.unit||'General'}_${data.date||'undated'}.csv`);
+}
+
+async function exportHistoryCSV() {
+    if (!allAudits.length) { toast('No audits to export', 'info'); return; }
+    const rows = [['ID','Date','Unit','Auditor','Applicable','Compliant','Non-Compliant','Compliance%']];
+    allAudits.forEach(a => {
+        rows.push([a.id, a.date, a.unit, a.auditor, a.summary?.applicable, a.summary?.compliant, a.summary?.nonCompliant, a.summary?.compliancePercent+'%']);
+    });
+    downloadCSV(rows, 'CBAHI_Audit_History.csv');
+    toast('📊 CSV exported', 'success');
+}
+
+function buildCSVRows(audits) {
+    const rows = [['Section','Criteria','Status','Comment']];
+    audits.forEach(a => {
+        (a.sections||[]).forEach(sec => {
+            sec.criteria.forEach(c => {
+                rows.push([sec.title, `"${c.text}"`, c.status, `"${c.comment||''}"`]);
+            });
+        });
+        rows.push([]);
+        rows.push(['Unit', a.unit, 'Date', a.date, 'Auditor', a.auditor]);
+        rows.push(['Compliance', (a.summary?.compliancePercent||0)+'%']);
+    });
+    return rows;
+}
+
+function downloadCSV(rows, filename) {
+    const csv = '\uFEFF' + rows.map(r => r.join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename; a.click();
+    URL.revokeObjectURL(url);
+}
+
+/* ================================================================
+   THEME
+   ================================================================ */
+function toggleTheme() {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    applyTheme(isDark ? 'light' : 'dark');
+}
+
+function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme === 'dark' ? 'dark' : '');
+    document.getElementById('themeIcon').textContent = theme === 'dark' ? '☀️' : '🌙';
+    document.getElementById('themeLabel').textContent = theme === 'dark' ? 'Light Mode' : 'Dark Mode';
+    localStorage.setItem('cbahi_theme', theme);
+    // Update chart colors if needed
+    if (chartTrendInstance || chartUnitsInstance) {
+        setTimeout(() => loadAnalytics(), 100);
+    }
+}
+
+/* ================================================================
+   TOAST / MODAL
+   ================================================================ */
+function toast(msg, type='info', dur=3000) {
+    const t = document.getElementById('toast');
+    t.className = 'toast t-' + type;
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), dur);
+}
+
+function showModal(title, text, buttons) {
+    const box = document.getElementById('modalBox');
+    box.innerHTML = `<h3>${title}</h3><p>${text}</p><div class="modal-actions">${buttons.map((b,i) =>
+        `<button class="btn ${b.cls}" id="mbtn-${i}">${b.label}</button>`).join('')}</div>`;
+    buttons.forEach((b,i) => document.getElementById(`mbtn-${i}`).onclick = b.action);
+    document.getElementById('modal').classList.add('show');
+}
+
+function closeModal() {
+    document.getElementById('modal').classList.remove('show');
+}
+</script>
+
+<!-- Mobile Bottom Nav -->
+<nav class="mobile-bottom-nav">
+    <div class="mob-nav-items">
+        <div class="mob-nav-item active" data-view="new" onclick="navigate('new')">
+            <span class="mob-icon">📝</span>
+            New
+        </div>
+        <div class="mob-nav-item" data-view="history" onclick="navigate('history')">
+            <span class="mob-icon">📋</span>
+            History
+        </div>
+        <div class="mob-nav-item" data-view="analytics" onclick="navigate('analytics')">
+            <span class="mob-icon">📊</span>
+            Analytics
+        </div>
+        <div class="mob-nav-item" data-view="guide" onclick="navigate('guide')">
+            <span class="mob-icon">🔗</span>
+            Guide
+        </div>
+    </div>
+</nav>
+
+<!-- Sidebar Overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+</body>
+</html>

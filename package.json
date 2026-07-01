@@ -1,0 +1,12 @@
+{
+  "name": "cbahi-audit-system",
+  "version": "1.0.0",
+  "description": "CBAHI Medication Administration Audit Management System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
